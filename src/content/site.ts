@@ -696,14 +696,6 @@ export const site = {
           email: "levyj2@rpi.edu",
         },
         {
-          name: "Debarshi Sen",
-          major: "Mechanical Engineering",
-          gradYear: "2028",
-          photo: "/Headshots/cards/driver-7d226b30.jpg",
-          linkedin: "https://www.linkedin.com/in/debarshisen/",
-          email: "send@rpi.edu",
-        },
-        {
           name: "Satvik Mathur",
           major: "Mechanical Engineering",
           gradYear: "2028",
