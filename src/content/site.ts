@@ -964,6 +964,7 @@ export const site = {
         { name: "Bender", logo: "/sponsors/bender.webp", url: "https://www.bender.de/en/" },
         { name: "Rock Krawler", logo: "/sponsors/rock krawler.webp", url: "https://www.rockkrawler.com/" },
         { name: "Sonnax", logo: "/sponsors/sonnax.svg", url: "https://www.sonnax.com/" },
+        { name: "Sen Engineering Solutions", logo: "/sponsors/sen engineering.png", url: "" },
       ],
     },
     // Sponsors marked "Other" on the team sheet: listed after the four tiers with a neutral badge.
