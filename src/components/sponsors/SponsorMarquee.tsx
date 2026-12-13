@@ -7,10 +7,18 @@ export function SponsorMarquee() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      {/* With reduced motion the strip stops (globals.css), so let it scroll sideways instead. */}
+      <div className="group relative overflow-hidden motion-reduce:overflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         <div className="flex w-max gap-4 animate-marquee group-hover:[animation-play-state:paused]">
           {track.map((sponsor, i) => (
-            <div key={`${sponsor.name}-${i}`} className="w-48 flex-shrink-0">
+            // The second copy only exists so the loop is seamless; keep screen readers and the
+            // Tab key from going through every sponsor twice.
+            <div
+              key={`${sponsor.name}-${i}`}
+              className={`w-48 flex-shrink-0 ${i >= allSponsors.length ? "motion-reduce:hidden" : ""}`}
+              aria-hidden={i >= allSponsors.length || undefined}
+              inert={i >= allSponsors.length || undefined}
+            >
               <SponsorCard sponsor={sponsor} />
             </div>
           ))}

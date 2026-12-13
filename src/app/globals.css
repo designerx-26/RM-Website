@@ -122,4 +122,9 @@ body {
   .animate-fade-in {
     animation: none;
   }
+
+  /* Stop the sponsor strip scrolling; SponsorMarquee makes the row scrollable by hand instead. */
+  .animate-marquee {
+    animation: none;
+  }
 }

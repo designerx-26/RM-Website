@@ -10,6 +10,9 @@ export function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
           alt={`${sponsor.name} logo`}
           width={200}
           height={100}
+          // Logo box is ~144px wide (marquee, 2-col phone grid) up to ~216px (4-col desktop grid).
+          // Without this, retina phones jump to the 640px rendition for every logo.
+          sizes="(min-width: 640px) 216px, 144px"
           className="h-full w-full object-contain"
         />
       ) : (

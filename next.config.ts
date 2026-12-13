@@ -20,7 +20,17 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Photos, logos and the favicon in /public were served with max-age=0, so every repeat
+      // visit re-requested them (and PageSpeed flags "Use efficient cache lifetimes"). The image
+      // optimizer also takes its TTL from this header. 30 days: replace a photo under a new
+      // filename (as the headshot cards already do) or returning visitors keep the old one.
+      {
+        source: "/:all*(jpg|jpeg|JPG|JPEG|png|PNG|webp|svg|heic|ico)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+    ];
   },
   experimental: {
     // Tailwind's CSS is small, so ship it in the HTML instead of as a render-blocking

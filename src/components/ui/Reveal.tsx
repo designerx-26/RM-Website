@@ -37,7 +37,9 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   return (
     <div
       ref={ref}
-      className={`transition-all duration-500 ease-out ${
+      // Only opacity/transform change, and both run on the compositor; transition-all would also
+      // watch every layout property for changes.
+      className={`transition-[opacity,transform] duration-500 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       } ${className}`}
       style={{ transitionDelay: visible ? `${delay}ms` : "0ms" }}
